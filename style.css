@@ -1,0 +1,182 @@
+body {
+    text-align: center;
+    font-family: "Segoe UI", sans-serif;
+    background: radial-gradient(#d6d6d6 1px, transparent 1px),
+                radial-gradient(#d6d6d6 1px, transparent 1px),
+                linear-gradient(135deg, #fcefee, #e8f6f3);
+    background-size: 30px 30px, 30px 30px, cover;
+    background-position: 0 0, 15px 15px, center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.game-title {
+    font-family: 'Lobster', cursive;
+    font-size: 64px;
+    font-weight: bold;
+    background: linear-gradient(270deg, #6a5acd, #20c997, #ff6b6b, #f0b67f);
+    background-size: 800% 800%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    margin: 20px 0;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 50%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(10, 44px);
+    gap: 8px;
+    justify-content: center;
+}
+
+.board-wrapper {
+    background: #f0f8ffcc;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border: 4px solid #8ac6d1;
+}
+
+.cell {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    position: relative;
+}
+
+.safe { background: #ffffff; }
+.blocked { background: #c7c7c7; }
+.start { background: #9ee6a0; font-weight: bold; }
+.end { background: #ffe066; font-weight: bold; }
+.player { background: #9fa8da; }
+.bomb { background: #ffecec; }
+
+.bomb::after {
+    content: "💣";
+    position: absolute;
+    font-size: 18px;
+}
+
+.explode {
+    animation: boom 0.5s ease-in-out;
+    font-size: 28px;
+}
+
+@keyframes boom {
+    0% { transform: scale(1); background:#ffb3b3; }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
+.note {
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    padding: 12px 20px;
+    border-radius: 16px;
+    font-size: 14px;
+    color: #333;
+    margin-top: 20px;
+    width: fit-content;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.note:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+#timer-container {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.mobile-controls {
+    display: none; /* hidden on desktop */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.mobile-controls button {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg,#8ec5fc,#e0c3fc);
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* ------------------------ */
+/* MOBILE RESPONSIVE STYLES */
+/* ------------------------ */
+@media screen and (max-width: 768px) {
+    #game {
+        grid-template-columns: repeat(10, 8vw);
+        gap: 2vw;
+    }
+
+    .cell {
+        width: 8vw;
+        height: 8vw;
+        font-size: 4vw;
+    }
+
+    .bomb::after {
+        font-size: 4vw;
+    }
+
+    .explode {
+        font-size: 5vw;
+    }
+
+    #timer-container {
+        font-size: 5vw;
+    }
+
+    .note {
+        font-size: 4vw;
+    }
+
+    .mobile-controls {
+        display: flex; /* show on mobile */
+    }
+
+    .mobile-controls button {
+        font-size: 6vw;
+        padding: 3vw;
+    }
+
+    .game-title {
+        font-size: 12vw;
+    }
+}

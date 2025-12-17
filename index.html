@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blast Maze</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lobster&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h2 class="game-title">Blast Maze</h2>
+
+    <div class="board-wrapper">
+        <div id="game"></div>
+    </div>
+
+    <!-- Timer below grid -->
+    <div id="timer-container">
+        <span id="timer">⏱ 0s</span>
+    </div>
+
+    <!-- Note at the bottom -->
+    <p class="note">
+        <strong>Note:</strong> Use arrow keys ⬆⬇⬅➡ to move or use buttons below on mobile.
+        Avoid 💣 bombs and reach the yellow tile.
+    </p>
+
+    <!-- Mobile touch controls -->
+    <div class="mobile-controls">
+        <button data-key="ArrowUp">⬆</button>
+        <button data-key="ArrowLeft">⬅</button>
+        <button data-key="ArrowDown">⬇</button>
+        <button data-key="ArrowRight">➡</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
